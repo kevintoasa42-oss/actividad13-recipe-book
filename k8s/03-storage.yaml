@@ -1,0 +1,13 @@
+# PVC para las imagenes subidas por los usuarios (multer -> /app/uploads)
+# Requiere un StorageClass por defecto (minikube, kind y Docker Desktop ya lo traen)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: uploads-pvc
+  namespace: actividad3
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

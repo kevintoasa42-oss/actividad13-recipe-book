@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Builds
+frontend/dist/
+backend/uploads/
+
+# Variables de entorno y secretos
+.env
+.env.*
+*.pem
+*.key
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

@@ -1,0 +1,51 @@
+# Deployment del frontend React/Vite (imagen construida desde Actividad13/frontend)
+# IMPORTANTE: la imagen debe construirse con VITE_BACKEND_URL=http://<IP_WORKER>:30050
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: actividad3
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: recipes-frontend:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 4173
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 4173
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+---
+# Service NodePort: publica la aplicacion hacia el exterior
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-svc
+  namespace: actividad3
+spec:
+  type: NodePort
+  selector:
+    app: frontend
+  ports:
+    - port: 4173
+      targetPort: 4173
+      nodePort: 30417
