@@ -2,9 +2,17 @@ import { useState, useEffect } from 'react'
 
 // Orden de resolución de la URL del backend:
 // 1. window.__BACKEND_URL__  -> config.js generado en runtime por el contenedor (Docker/K8s)
-// 2. import.meta.env.VITE_BACKEND_URL -> horneada en el bundle en build time (fallback)
-// 3. http://localhost:5000 -> desarrollo local (npm run dev)
-const BACKEND_URL = (window.__BACKEND_URL__ || import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '') + '/';
+// 2. import.meta.env.VITE_BACKEND_URL -> .env.development (npm run dev) o build-arg (opcional)
+// NO existe fallback a localhost: si no hay URL configurada, la app falla con un
+// mensaje claro en consola en lugar de apuntar silenciosamente a localhost.
+const RAW_BACKEND_URL = window.__BACKEND_URL__ || import.meta.env.VITE_BACKEND_URL;
+if (!RAW_BACKEND_URL) {
+  throw new Error(
+    '[Recipe Book] URL del backend no configurada. Define VITE_BACKEND_URL ' +
+    '(env del contenedor, .env.development o build-arg).'
+  );
+}
+const BACKEND_URL = RAW_BACKEND_URL.replace(/\/+$/, '') + '/';
 const API_URL = `${BACKEND_URL}api/recipes`;
 
 function App() {

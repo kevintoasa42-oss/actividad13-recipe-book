@@ -19,14 +19,14 @@ O de una sola vez: `kubectl apply -f .`
 ```bash
 cd Actividad13
 docker build -t recipes-backend:1.0 ./backend
+docker build -t recipes-frontend:1.0 ./frontend
 ```
 
-El frontend necesita saber la URL del backend en tiempo de build (build-arg).
-Sustituye `<IP_WORKER>` por la IP del nodo worker (o de minikube):
-
-```bash
-docker build --build-arg VITE_BACKEND_URL=http://<IP_WORKER>:30050 -t recipes-frontend:1.0 ./frontend
-```
+La URL del backend NO se hornea en la imagen: el frontend la lee en runtime
+de la variable `VITE_BACKEND_URL`, que el contenedor escribe en `config.js`
+al arrancar. Se configura en `06-deployment-frontend.yaml` (o con
+`kubectl set env deploy/frontend VITE_BACKEND_URL=http://<IP_WORKER>:30050 -n actividad3`)
+y puede cambiarse sin reconstruir la imagen.
 
 ## 2. Publicar las imagenes en Amazon ECR (clúster EKS)
 
