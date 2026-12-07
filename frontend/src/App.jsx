@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
 
-// The backend's public URL is baked into the bundle at build time via VITE_BACKEND_URL.
-// Locally (npm run dev) it falls back to the backend on localhost:5000.
-const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '') + '/';
+// Orden de resolución de la URL del backend:
+// 1. window.__BACKEND_URL__  -> config.js generado en runtime por el contenedor (Docker/K8s)
+// 2. import.meta.env.VITE_BACKEND_URL -> horneada en el bundle en build time (fallback)
+// 3. http://localhost:5000 -> desarrollo local (npm run dev)
+const BACKEND_URL = (window.__BACKEND_URL__ || import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '') + '/';
 const API_URL = `${BACKEND_URL}api/recipes`;
 
 function App() {

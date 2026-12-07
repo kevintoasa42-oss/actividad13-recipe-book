@@ -43,6 +43,9 @@ services:
     restart: unless-stopped
     ports:
       - "4173:4173"
+    environment:
+      # Runtime: el contenedor regenera config.js con este valor al arrancar
+      - VITE_BACKEND_URL=http://34.203.230.141:5000
     depends_on:
       - backend
     networks:

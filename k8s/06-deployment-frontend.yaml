@@ -21,6 +21,11 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 4173
+          env:
+            # Runtime: el contenedor regenera config.js con este valor al arrancar.
+            # Cambiar la IP no requiere reconstruir la imagen: kubectl set env deploy/frontend ...
+            - name: VITE_BACKEND_URL
+              value: "http://[IP_WORKER]:30050"
           readinessProbe:
             httpGet:
               path: /
