@@ -70,5 +70,5 @@ Acceso a la API: `http://<DNS-ELB-BACKEND>/api/recipes`
 - Si los pods del backend quedan `Pending` por el PVC (ReadWriteOnce con 2 replicas
   en nodos distintos), reduce `replicas: 1` en `05-deployment-backend.yaml` o usa un
   volumen ReadWriteMany.
-- La NetworkPolicy requiere un CNI que la soporte (Flannel NO aplica NetworkPolicies;
-  usa Calico o valida solo su definicion en el informe).
+- La NetworkPolicy funciona en EKS de forma nativa: el CNI de EKS (VPC CNI)
+  aplica las NetworkPolicies sin configuracion adicional.
