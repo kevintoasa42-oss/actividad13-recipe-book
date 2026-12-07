@@ -40,17 +40,17 @@ spec:
               cpu: 500m
               memory: 256Mi
 ---
-# Service NodePort: publica la aplicacion hacia el exterior
+# Service LoadBalancer: EKS aprovisiona un Elastic Load Balancer de AWS con
+# DNS publico para publicar la aplicacion hacia el exterior
 apiVersion: v1
 kind: Service
 metadata:
   name: frontend-svc
   namespace: actividad3
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     app: frontend
   ports:
-    - port: 4173
+    - port: 80
       targetPort: 4173
-      nodePort: 30417

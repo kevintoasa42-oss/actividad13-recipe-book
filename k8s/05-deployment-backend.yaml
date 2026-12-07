@@ -50,17 +50,17 @@ spec:
           persistentVolumeClaim:
             claimName: uploads-pvc
 ---
-# Service NodePort: publica el backend para que el navegador (frontend) lo alcance
+# Service LoadBalancer: EKS aprovisiona un Elastic Load Balancer de AWS con
+# DNS publico para que el navegador (frontend) alcance la API
 apiVersion: v1
 kind: Service
 metadata:
   name: backend-svc
   namespace: actividad3
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     app: backend
   ports:
-    - port: 5000
+    - port: 80
       targetPort: 5000
-      nodePort: 30050

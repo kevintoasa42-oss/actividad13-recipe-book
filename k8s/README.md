@@ -25,7 +25,7 @@ docker build -t recipes-frontend:1.0 ./frontend
 La URL del backend NO se hornea en la imagen: el frontend la lee en runtime
 de la variable `VITE_BACKEND_URL`, que el contenedor escribe en `config.js`
 al arrancar. Se configura en `06-deployment-frontend.yaml` (o con
-`kubectl set env deploy/frontend VITE_BACKEND_URL=http://<IP_WORKER>:30050 -n actividad3`)
+`kubectl set env deploy/frontend VITE_BACKEND_URL=http://<DNS-ELB-BACKEND> -n actividad3`)
 y puede cambiarse sin reconstruir la imagen.
 
 ## 2. Publicar las imagenes en Amazon ECR (clúster EKS)
@@ -62,8 +62,8 @@ kubectl logs -f deploy/backend -n actividad3      # debe mostrar "Connected to M
 kubectl rollout status deployment/frontend -n actividad3
 ```
 
-Acceso a la aplicacion: `http://<IP_WORKER>:30417`
-Acceso a la API: `http://<IP_WORKER>:30050/api/recipes`
+Acceso a la aplicacion: `http://<DNS-ELB-FRONTEND>`
+Acceso a la API: `http://<DNS-ELB-BACKEND>/api/recipes`
 
 ## Notas
 
